@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const { createCategory, getCategories } = require('../controllers/categoryController');
+const { protect } = require('../middlewares/authMiddleware');
+
+// فقط المسؤولين يضيفوا تصنيفات
+router.post('/', protect, createCategory);
+router.get('/', getCategories);
+
+module.exports = router;
